@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life in Weeks Calculator — See Your Life Calendar | LifeTies</title>
+<meta name="description" content="Free life in weeks calculator. See how many weeks you have lived, how many you have left, and your remaining summers — on one life calendar grid. No signup.">
+<link rel="canonical" href="https://yourapps.asia/life-in-weeks">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Life in Weeks Calculator — See Your Life Calendar">
+<meta property="og:description" content="How many weeks have you lived? How many are left? See your whole life on one grid. Free, no signup.">
+<meta property="og:url" content="https://yourapps.asia/life-in-weeks">
+<meta property="og:image" content="https://yourapps.asia/og-life-in-weeks.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  :root {
+    --bg: #FFF8EE;
+    --card: #ffffff;
+    --ink: #2c2c2a;
+    --ink-strong: #633806;
+    --ink-muted: #8b6238;
+    --accent: #D85A30;
+    --accent-deep: #A85A2E;
+    --border: #E8D9C0;
+    --cell-ahead: #EFE2CF;
+    --cell-now: #F2B33D;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0; padding: 0; color: var(--ink); background: var(--bg); line-height: 1.65;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-strong); font-weight: 700; font-size: 17px; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+  nav.top a { color: var(--accent-deep); text-decoration: none; font-size: 14px; margin-left: 16px; }
+  nav.top a:hover { text-decoration: underline; }
+
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; color: var(--ink-strong); letter-spacing: -0.6px; font-weight: 700; }
+  .lede { font-size: 17px; color: var(--ink-muted); margin: 0 0 32px; }
+  h2 { font-size: 22px; margin: 44px 0 12px; color: var(--ink-strong); font-weight: 600; letter-spacing: -0.2px; }
+  h3 { font-size: 16px; margin: 24px 0 6px; color: var(--ink-strong); font-weight: 600; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent-deep); }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .controls { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .controls { grid-template-columns: 1fr 1fr; gap: 28px; } }
+  label.field { display: block; font-size: 13px; font-weight: 600; color: var(--ink-strong); margin-bottom: 8px; letter-spacing: 0.2px; }
+  input[type="date"] { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: #FFFDF9; color: var(--ink); }
+  input[type="date"]:focus, input[type="range"]:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hint { font-size: 12px; color: #A08A73; margin-top: 6px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 0; }
+  .range-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .range-val { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .range-val small { font-size: 13px; font-weight: 500; color: var(--ink-muted); }
+
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 5px; }
+  @media (min-width: 620px) { .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .metric { background: #FFF4E6; border-radius: 12px; padding: 14px 14px 12px; }
+  .metric .k { font-size: 12px; color: var(--ink-muted); display: block; margin-bottom: 2px; }
+  .metric .v { font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.15; }
+  .metric .v small { font-size: 13px; font-weight: 500; color: var(--ink-muted); }
+
+  .moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .moment { text-align: center; border: 1px dashed var(--border); border-radius: 12px; padding: 14px 8px; }
+  .moment .k { font-size: 12px; color: var(--ink-muted); display: block; }
+  .moment .v { font-size: 21px; font-weight: 700; color: var(--ink-strong); }
+
+  .grid-head { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 10px; flex-wrap: wrap; gap: 8px; }
+  .grid-head h2 { margin: 0; font-size: 18px; }
+  .legend { font-size: 12px; color: var(--ink-muted); display: flex; gap: 14px; align-items: center; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .canvas-box { width: 100%; }
+  canvas { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+  .share-row { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button.share { font: inherit; font-size: 14px; font-weight: 600; color: var(--accent-deep); background: #FFF4E6; border: 1px solid var(--border); border-radius: 22px; padding: 10px 20px; cursor: pointer; }
+  button.share:hover { background: #FCEBDF; }
+  .share-note { font-size: 12px; color: #A08A73; }
+
+  .cta { margin: 40px 0 0; padding: 26px 22px; text-align: center; background: #FFF4E6; border: 1px solid var(--border); border-radius: 16px; }
+  .cta h2 { margin: 0 0 8px; font-size: 20px; }
+  .cta p { color: var(--ink-muted); font-size: 15px; margin: 0 0 18px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 14px 30px; border-radius: 26px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn:hover { background: #c44f28; }
+  .btn-note { display: block; font-size: 12px; color: #A08A73; margin-top: 12px; }
+
+  details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--ink-strong); font-size: 15.5px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; float: right; color: var(--accent); font-weight: 700; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: #4a4a46; font-size: 15px; }
+
+  footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 13px; color: #A08A73; text-align: center; }
+  footer a { color: var(--accent-deep); text-decoration: none; margin: 0 10px; }
+  footer a:hover { text-decoration: underline; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media print { .cta, .share-row, nav.top, footer { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="/"><span class="mark">L</span>LifeTies</a>
+    <nav class="top">
+      <a href="/">Home</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <h1>Life in Weeks Calculator</h1>
+  <p class="lede">How many weeks have you lived? How many do you have left? Enter your birth date and see your whole life as one life calendar — every box is one week.</p>
+
+  <div class="card">
+    <div class="controls">
+      <div>
+        <label class="field" for="dob">Your birth date</label>
+        <input type="date" id="dob">
+        <p class="hint">Prefilled with an example. Change it to see your own life calendar. Nothing is sent anywhere — the whole calculation runs in your browser.</p>
+      </div>
+      <div>
+        <label class="field" for="exp">Life expectancy (your own reference)</label>
+        <div class="range-head">
+          <span class="range-val" id="exp-val">80 <small>years</small></span>
+        </div>
+        <input type="range" id="exp" min="50" max="110" step="1" value="80">
+        <p class="hint">This is a personal reference, not a prediction. 80 is a common starting point.</p>
+      </div>
+    </div>
+
+    <div class="metrics" id="metrics" style="margin-top:24px;"></div>
+    <div class="moments" id="moments"></div>
+
+    <div class="grid-head">
+      <h2>Your life calendar</h2>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>lived</span>
+        <span><i style="background:var(--cell-now)"></i>this week</span>
+        <span><i style="background:var(--cell-ahead)"></i>ahead</span>
+      </div>
+    </div>
+
+    <div class="canvas-box">
+      <canvas id="grid" role="img" aria-label="Life calendar grid showing weeks lived and weeks remaining"></canvas>
+    </div>
+    <p class="sr" id="sr-summary"></p>
+
+    <div class="share-row">
+      <button class="share" id="share" type="button">Copy my result</button>
+      <span class="share-note" id="share-note">Share the number with someone you love.</span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>Want this on your phone every day?</h2>
+    <p>LifeTies puts your life calendar on your home screen — and shows how many years you still share with your parents, your partner, your children.</p>
+    <a class="btn" id="play-link" href="https://play.google.com/store/apps/details?id=com.yourapps.lifeties">Get LifeTies on Google Play</a>
+    <span class="btn-note">Free · No account · No ads · No analytics · Everything stays on your device</span>
+  </div>
+
+  <h2 id="how">How this life in weeks calculator works</h2>
+  <p>The maths is deliberately simple, because the point is not precision — it is scale. You have one box for every week of your life. The number of weeks you have lived is your age in days divided by seven. The total number of boxes is your life expectancy reference multiplied by 52 weeks per year.</p>
+  <p>The result is a life calendar: fifty-two boxes across, one row for every year. The filled boxes are behind you. The pale boxes are ahead. The one glowing box is the week you are living right now.</p>
+  <p>Nothing you enter here leaves your browser. There is no account, no cookie wall, and no request to a server — you can open your browser's network panel and watch: the page makes no calls after it loads.</p>
+
+  <h2>What is a life calendar?</h2>
+  <p>A life calendar draws your entire life as a grid of weeks instead of describing it as a number. It is the same information your age already tells you, but presented so you can actually see it. A sentence like "the average life is about four thousand weeks" is easy to nod at and forget. A rectangle that is already more than half filled in is harder to ignore.</p>
+  <p>Most people find the grid does something a number cannot: it makes the remaining time feel finite rather than abstract. That is the entire purpose.</p>
+
+  <h2>Memento mori — why look at this number on purpose?</h2>
+  <p><em>Memento mori</em> is Latin for "remember that you will die." It is an old idea, older than Stoicism, and it was never meant to be morbid. Seneca, Marcus Aurelius and the Stoics used it as a tool for prioritisation: if the time is limited, then the question "what am I doing with this week?" becomes urgent rather than optional.</p>
+  <p>The risk of looking at your remaining weeks is that it turns into anxiety. The useful version of this exercise ends with a decision, not a feeling. So before you close this page, pick one thing: a call to make, a trip to book, a project to start. The grid is only worth looking at if it changes one of those.</p>
+
+  <h2>The moments that are actually countable</h2>
+  <p>Years are abstract; occasions are not. If you have around 37 years left, that is also roughly 37 more summers, 37 more Christmases, and about 1,900 more weekends. For people with ageing parents, the number that tends to land hardest is not their own — it is the overlap with someone else's remaining years, which is why LifeTies lets you add the people you love and see the shared part of the calendar.</p>
+
+  <h2 id="faq">Frequently asked questions</h2>
+
+  <details open>
+    <summary>How many weeks are in a year?</summary>
+    <p>Fifty-two weeks and one day — 52.18 weeks on average across leap-year cycles. This calculator uses 52 boxes per row so the grid stays even, which is the convention a life calendar has used since it first appeared.</p>
+  </details>
+
+  <details>
+    <summary>How many weeks does an average life have?</summary>
+    <p>At a life expectancy reference of 80 years, about 4,160 weeks. At 90, roughly 4,680. That is the entire budget — the whole thing fits in a grid you can look at in one screen.</p>
+  </details>
+
+  <details>
+    <summary>How do I calculate how many weeks I have lived?</summary>
+    <p>Multiply your age in years by 52 and add roughly your age times 0.18 for the extra day per year. Or just use the calculator above, which does it to the day from your birth date.</p>
+  </details>
+
+  <details>
+    <summary>Is this a death clock or a life expectancy prediction?</summary>
+    <p>No. The life expectancy number is a reference you set yourself, and the calculator says nothing about any individual. It is not a medical tool and does not predict anything. It is an awareness exercise, nothing more.</p>
+  </details>
+
+  <details>
+    <summary>Does this page store or send my birth date?</summary>
+    <p>No. The calculation runs entirely in your browser using JavaScript. There is no server request, no analytics script, no advertising pixel, and no account. If you close the tab, the date is gone.</p>
+  </details>
+
+  <details>
+    <summary>What is the difference between this and the LifeTies app?</summary>
+    <p>The web calculator gives you the one-off number. The <a href="https://play.google.com/store/apps/details?id=com.yourapps.lifeties">LifeTies Android app</a> keeps the grid on your home screen as a widget, adds a weekly view for any year, lets you add the people you love to see your shared years, and holds your wishes and milestones next to the time you have left. It is also fully offline.</p>
+  </details>
+
+  <footer>
+    <a href="/">Home</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <div style="margin-top:10px;">© 2026 LifeTies</div>
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Life in Weeks Calculator",
+      "url": "https://yourapps.asia/life-in-weeks",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "description": "Free life in weeks calculator. See how many weeks you have lived and how many you have left, drawn as a life calendar grid.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "LifeTies", "url": "https://yourapps.asia/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How many weeks are in a year?", "acceptedAnswer": { "@type": "Answer", "text": "Fifty-two weeks and one day — 52.18 weeks on average across leap-year cycles. A life calendar uses 52 boxes per row so the grid stays even." } },
+        { "@type": "Question", "name": "How many weeks does an average life have?", "acceptedAnswer": { "@type": "Answer", "text": "At a life expectancy reference of 80 years, about 4,160 weeks. At 90, roughly 4,680 weeks." } },
+        { "@type": "Question", "name": "How do I calculate how many weeks I have lived?", "acceptedAnswer": { "@type": "Answer", "text": "Multiply your age in years by 52 and add roughly your age times 0.18 for the extra day per year, or use a life in weeks calculator which works it out to the day from your birth date." } },
+        { "@type": "Question", "name": "Is a life in weeks calculator a death clock or a life expectancy prediction?", "acceptedAnswer": { "@type": "Answer", "text": "No. The life expectancy number is a reference the user sets themselves. It is an awareness exercise, not a medical tool, and it does not predict anything about an individual." } },
+        { "@type": "Question", "name": "Does the calculator store or send my birth date?", "acceptedAnswer": { "@type": "Answer", "text": "No. The calculation runs entirely in the browser. There is no server request, no analytics script and no account." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var WEEKS_PER_YEAR = 52;
+  var MS_DAY = 86400000;
+
+  var dobEl = document.getElementById('dob');
+  var expEl = document.getElementById('exp');
+  var expVal = document.getElementById('exp-val');
+  var metricsEl = document.getElementById('metrics');
+  var momentsEl = document.getElementById('moments');
+  var canvas = document.getElementById('grid');
+  var srSummary = document.getElementById('sr-summary');
+  var shareBtn = document.getElementById('share');
+  var shareNote = document.getElementById('share-note');
+
+  function isoDate(d) {
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function defaultDob() {
+    var d = new Date();
+    d.setFullYear(d.getFullYear() - 30);
+    d.setDate(d.getDate() - 128);
+    return isoDate(d);
+  }
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString('en-US');
+  }
+
+  function compute() {
+    var raw = dobEl.value;
+    var birth = raw ? new Date(raw + 'T00:00:00') : null;
+    if (!birth || isNaN(birth.getTime())) return null;
+    var expectancy = parseInt(expEl.value, 10);
+    var now = new Date();
+    var days = Math.floor((now - birth) / MS_DAY);
+    if (days < 0) days = 0;
+    var weeksLived = Math.floor(days / 7);
+    var totalWeeks = expectancy * WEEKS_PER_YEAR;
+    var weeksLeft = Math.max(0, totalWeeks - weeksLived);
+    var percent = totalWeeks ? Math.min(100, (weeksLived / totalWeeks) * 100) : 0;
+    var yearsLived = days / 365.2425;
+    var yearsLeft = Math.max(0, expectancy - yearsLived);
+    return {
+      days: days,
+      weeksLived: weeksLived,
+      totalWeeks: totalWeeks,
+      weeksLeft: weeksLeft,
+      percent: percent,
+      yearsLived: yearsLived,
+      yearsLeft: yearsLeft,
+      expectancy: expectancy
+    };
+  }
+
+  function renderMetrics(r) {
+    var cards = [
+      { k: 'Weeks lived', v: fmt(r.weeksLived) },
+      { k: 'Weeks left', v: fmt(r.weeksLeft) },
+      { k: 'Time used', v: r.percent.toFixed(1) + '<small>%</small>' },
+      { k: 'Years left', v: Math.floor(r.yearsLeft) + '<small> years</small>' }
+    ];
+    metricsEl.innerHTML = cards.map(function (c) {
+      return '<div class="metric"><span class="k">' + c.k + '</span><span class="v">' + c.v + '</span></div>';
+    }).join('');
+
+    var moments = [
+      { k: 'Summers left', v: fmt(r.yearsLeft) },
+      { k: 'Weekends left', v: fmt(r.weeksLeft) },
+      { k: 'Christmases left', v: fmt(Math.ceil(r.yearsLeft)) }
+    ];
+    momentsEl.innerHTML = moments.map(function (c) {
+      return '<div class="moment"><span class="k">' + c.k + '</span><span class="v">' + c.v + '</span></div>';
+    }).join('');
+
+    srSummary.textContent = 'You have lived ' + fmt(r.weeksLived) + ' weeks of an estimated ' +
+      fmt(r.totalWeeks) + ' weeks. ' + fmt(r.weeksLeft) + ' weeks remain — ' +
+      r.percent.toFixed(1) + ' percent of your life so far, based on a life expectancy reference of ' +
+      r.expectancy + ' years.';
+  }
+
+  function drawGrid(r) {
+    if (!r) return;
+    var box = canvas.parentNode.clientWidth;
+    if (!box) return;
+
+    var cols = WEEKS_PER_YEAR;
+    var rows = r.expectancy;
+    var gap = box > 560 ? 2 : 1.5;
+    var cell = (box - gap * (cols - 1)) / cols;
+    if (cell < 2) cell = 2;
+    var w = cell * cols + gap * (cols - 1);
+    var h = rows * (cell + gap) - gap;
+
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var LIVED = '#D85A30';
+    var AHEAD = '#EFE2CF';
+    var NOW = '#F2B33D';
+    var total = r.totalWeeks;
+    var lived = r.weeksLived;
+    var radius = cell >= 6 ? 2 : (cell >= 4 ? 1.5 : 0);
+
+    function box2(x, y, color) {
+      ctx.fillStyle = color;
+      if (radius > 0 && ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, cell, cell, radius);
+        ctx.fill();
+      } else {
+        ctx.fillRect(x, y, cell, cell);
+      }
+    }
+
+    for (var i = 0; i < total; i++) {
+      var col = i % cols;
+      var row = (i - col) / cols;
+      var x = col * (cell + gap);
+      var y = row * (cell + gap);
+      var color = i < lived ? LIVED : AHEAD;
+      if (i === lived) color = NOW;
+      box2(x, y, color);
+    }
+  }
+
+  function update() {
+    var r = compute();
+    if (!r) {
+      metricsEl.innerHTML = '<div class="metric" style="grid-column:1/-1;"><span class="k">Enter a birth date</span><span class="v" style="font-size:16px;">Your life calendar will appear below.</span></div>';
+      momentsEl.innerHTML = '';
+      return;
+    }
+    renderMetrics(r);
+    drawGrid(r);
+  }
+
+  dobEl.value = defaultDob();
+  expEl.addEventListener('input', function () {
+    expVal.innerHTML = expEl.value + ' <small>years</small>';
+    update();
+  });
+  dobEl.addEventListener('change', update);
+  dobEl.addEventListener('input', update);
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { drawGrid(compute()); }, 120);
+  });
+
+  shareBtn.addEventListener('click', function () {
+    var r = compute();
+    if (!r) return;
+    var text = "I've lived " + fmt(r.weeksLived) + " of about " + fmt(r.totalWeeks) +
+      " weeks (" + r.percent.toFixed(1) + "%). " + fmt(r.weeksLeft) +
+      " left. See yours: https://yourapps.asia/life-in-weeks";
+    function done(ok) {
+      shareNote.textContent = ok ? 'Copied. Send it to someone.' : 'Copy failed — select the text manually.';
+    }
+    if (navigator.share) {
+      navigator.share({ title: 'Life in weeks', text: text }).then(function () { done(true); }, function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
